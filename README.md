@@ -1,22 +1,16 @@
 # GDO Assisted Showcase
 
-**AI architecture portfolio · governed agent delivery · offline Node.js 24**
+Developed by: Remben Talaban
 
-[Architecture](ARCHITECTURE.md) · [Design decisions](DECISIONS.md) · [Review guide](REVIEW.md) · [Security limitations](SECURITY.md)
+[![Local checks on main](https://github.com/maxfactor2345-cyber/gdo-assisted-showcase/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/maxfactor2345-cyber/gdo-assisted-showcase/actions/workflows/check.yml)
 
-GDO Assisted addresses a coordination problem in AI-assisted software delivery. When several agents work on a change, how can a team tell which revision each agent examined, which findings remain open and who can authorize the next step?
+**Can a team trust a green check after an AI agent changes the code?** GDO stands for Governed Delivery Orchestrator. I built this offline Node.js simulator to show how a coordinator matches checks to a revision, routes work to independent reviewers and stops when a finding remains open.
 
-The [full project architecture](ARCHITECTURE.md) uses native agent delegation to separate implementation from independent review. A coordinator assigns one builder, routes the same revision to reviewers based on risk and records findings against that revision. The proposed Model Context Protocol (MCP) integration would carry tool results across a trust boundary. The host would still need to verify their source and revision before treating them as evidence.
+[Run the case](#run-the-case) · [Architecture](ARCHITECTURE.md) · [Design decisions](DECISIONS.md) · [Review guide](REVIEW.md) · [Security limitations](SECURITY.md)
 
-**This public simulator** illustrates evidence matching, review routing and HOLD decisions with fictional data. It runs entirely offline without agents or an MCP connection.
+## Run the case
 
-## Who reviewed this revision?
-
-A coding agent fixes a defect after review. The dashboard still shows a green check. Can a coordinator safely reuse it? Only if the evidence covers the exact revision under consideration. Even a fresh check leaves unresolved findings open.
-
-### Run the case
-
-From the repository root with Node.js 24, run these commands. No installation, network or account is needed.
+From the repository root, use Node.js 22 or 24. No package installation, network or account is needed.
 
 ```sh
 node demo.mjs
@@ -24,7 +18,18 @@ node --test review.test.mjs
 node guard.mjs
 ```
 
-Read the four lines in order. A awaits two reviewers. B inherits a stale check and stops. Retesting B still leaves a blocker. The last case independently shows what happens when scope is unclear. A successful process exit means the illustration ran, including its expected HOLDs.
+Actual demo output from a synthetic fixture. These decisions carry no real authority.
+
+```text
+SYNTHETIC | A | AWAITING REVIEW | checks match | High | General + Security
+SYNTHETIC | B with A evidence | HOLD | stale check | High | General + Security
+SYNTHETIC | B retested with a blocker | HOLD | open hold | High | General + Security
+SYNTHETIC | B with unclear scope | HOLD | unknown risk | High | General + Security
+```
+
+A needs two reviewers. B cannot reuse A’s check. Retesting B fixes the stale check but leaves the blocker open. The last scenario shows how unclear scope alone triggers a HOLD.
+
+The demo, all 10 tests and the payload guard passed locally on macOS arm64 with Node.js 22.24.0 and 24.24.0. Hosted CI uses Node.js 24.
 
 ## Design trade-offs
 
@@ -40,8 +45,8 @@ I separated three questions that are easy to conflate in an agent workflow.
 
 - **Implemented here** — a synthetic educational simulator, tests and a local file check. Fixed scenarios use fictional labels. It provides no production governance. The simulator cannot approve work, verify people, enforce controls or run agents.
 - **Design basis** — separate internal local exercises informed the delegation and evidence patterns. This repository reproduces neither the confidential engine nor those proofs.
-- **Experimental** — the MCP boundary is a design sketch. Native MCP execution and comparative efficiency remain **UNVERIFIED**.
-- **Hosted CI** — [GitHub Actions run 51991327752 on `main`](https://github.com/maxfactor2345-cyber/gdo-assisted-showcase/actions/runs/51991327752) passed the payload guard, all 10 tests and the demo.
+- **Experimental** — the proposed Model Context Protocol (MCP) boundary is a design sketch. Native MCP execution and comparative efficiency remain **UNVERIFIED**.
+- **Hosted CI** — [GitHub Actions run 52005118145 on `main`](https://github.com/maxfactor2345-cyber/gdo-assisted-showcase/actions/runs/52005118145) passed the payload guard, all 10 tests and the demo.
 
 ## Roadmap
 
