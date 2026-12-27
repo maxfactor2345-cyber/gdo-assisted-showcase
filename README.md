@@ -41,16 +41,29 @@ I separated three questions that are easy to conflate in an agent workflow.
 | Who should examine it? | Route by impact, preserve independent review | Sensitive work needs more reviewers |
 | Who can act? | Keep consequential actions outside the model | An explicit handoff remains |
 
+## Why the verdict vocabulary matters
+
+The simulator reports `HOLD` or `AWAITING REVIEW`, and nothing else. Neither verdict grants approval: a technical recommendation is distinct from authority to execute.
+
+That constraint came from an Owner-reported exploratory comparison. The Owner described assessments of the same engineering proposal headed both “Ready subject to additional safeguards” and “Not ready” that recommended further procedural preparation while withholding execution authority. The underlying standalone outputs and session records were unavailable for independent verification. A reader skimming the first could infer permission that was never granted. Keeping approval outside the simulator’s result vocabulary reduces that ambiguity. See [ADR 02](DECISIONS.md).
+
 ## Evidence and status
 
 - **Implemented here** — a synthetic educational simulator, tests and a local file check. Fixed scenarios use fictional labels. It provides no production governance. The simulator cannot approve work, verify people, enforce controls or run agents.
-- **Design basis** — separate internal local exercises informed the delegation and evidence patterns. This repository reproduces neither the confidential engine nor those proofs.
+
+- **Design basis** — separate local exercises informed the delegation and evidence patterns. This repository reproduces neither the confidential engine nor those exercises.
+
+- **Exploratory comparison (Owner-reported)** — the Owner reports that standalone Codex, Claude Code and GDO Assisted assessed the same supplied engineering documents. In that account, all three produced technically reasoned assessments; one standalone assessment highlighted a potential Git implementation hazard that was not independently reproduced. Supplied evidence for the governed configuration supports an assessment-input-bound record linked to the report’s exact SHA-256 digest, with matching disk readback and fresh-process recovery. The Owner reports that the standalone decisions remained in conversation history and available provider/tool logs.
+
+  *Limits:* the governed run followed earlier activation and runtime-admission failures. The standalone outputs and session records were unavailable for independent verification. The Owner reports that the standalone sessions did not have equivalent confirmed evidence-write permissions and that session histories and environments differed. Governance was therefore not the only variable, and this does not show that standalone tools lack the capability. Matching records support integrity under a single-writer assumption, not authenticity, independent attestation or comparative performance. The exercise was document-only and did not bind the assessment to a directly verified subject repository revision.
+
 - **Experimental** — the proposed Model Context Protocol (MCP) boundary is a design sketch. Native MCP execution and comparative efficiency remain **UNVERIFIED**.
-- **Hosted CI** — [GitHub Actions run 52005118145 on `main`](https://github.com/maxfactor2345-cyber/gdo-assisted-showcase/actions/runs/52005118145) passed the payload guard, all 10 tests and the demo.
+
+- **Hosted CI** — the previously recorded [GitHub Actions run 52005118145 on `main`](https://github.com/maxfactor2345-cyber/gdo-assisted-showcase/actions/runs/52005118145) passed the payload guard, all 10 tests and the demo.
 
 ## Roadmap
 
-Evaluate whether a read-only tool adapter can preserve evidence provenance across a trust boundary. Any efficiency study needs a defined baseline and comparable tasks.
+Extend assessment recording to bind decisions to an independently verified subject repository revision as well as the applicable inputs. Simplify governance activation and verify essential recording utilities during actual session admission. Evaluate whether a read-only tool adapter can preserve evidence provenance across a trust boundary. Any comparative study needs a defined baseline, equivalent permissions and comparable tasks, model configurations and session conditions, with measured resource use.
 
 ## Licence
 
